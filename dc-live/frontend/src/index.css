@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-navy-950 text-white font-sans;
+  }
+}
+
+.glass-panel {
+  @apply bg-navy-900/80 backdrop-blur-md border border-white/10 rounded-2xl shadow-xl;
+}
+
+.on-air-glow {
+  box-shadow: 0 0 24px rgba(34, 197, 94, 0.45), 0 0 48px rgba(34, 197, 94, 0.15);
+}
+
+.purple-glow {
+  box-shadow: 0 0 28px rgba(124, 58, 237, 0.35);
+}
+
+/* Custom range slider for audio console */
+input[type='range'].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].studio-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #7c3aed, #38bdf8);
+}
+
+input[type='range'].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 16px;
+  width: 16px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid #38bdf8;
+  margin-top: -5px;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+}

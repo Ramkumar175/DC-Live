@@ -1,0 +1,122 @@
+name: Build DCLive (Web, Windows, Linux, Android APK, iOS)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.5'
+          channel: 'stable'
+      - run: flutter pub get
+      - run: |
+          flutter build web --release \
+            --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }} \
+            --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }} \
+            --dart-define=MEDIAMTX_WEBRTC_URL=${{ secrets.MEDIAMTX_WEBRTC_URL }} \
+            --dart-define=MEDIAMTX_HLS_URL=${{ secrets.MEDIAMTX_HLS_URL }} \
+            --dart-define=LIVEKIT_URL=${{ secrets.LIVEKIT_URL }}
+      - name: Upload DCLive Web Bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: dclive-web-build
+          path: build/web
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.5'
+          channel: 'stable'
+      - run: flutter pub get
+      - run: |
+          flutter build windows --release `
+            --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }} `
+            --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }} `
+            --dart-define=MEDIAMTX_WEBRTC_URL=${{ secrets.MEDIAMTX_WEBRTC_URL }} `
+            --dart-define=MEDIAMTX_HLS_URL=${{ secrets.MEDIAMTX_HLS_URL }} `
+            --dart-define=LIVEKIT_URL=${{ secrets.LIVEKIT_URL }}
+      - name: Upload DCLive Windows App
+        uses: actions/upload-artifact@v4
+        with:
+          name: dclive-windows-x64
+          path: build/windows/x64/runner/Release
+
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.5'
+          channel: 'stable'
+      - run: flutter pub get
+      - run: |
+          flutter build linux --release \
+            --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }} \
+            --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }} \
+            --dart-define=MEDIAMTX_WEBRTC_URL=${{ secrets.MEDIAMTX_WEBRTC_URL }} \
+            --dart-define=MEDIAMTX_HLS_URL=${{ secrets.MEDIAMTX_HLS_URL }} \
+            --dart-define=LIVEKIT_URL=${{ secrets.LIVEKIT_URL }}
+      - name: Upload DCLive Linux App
+        uses: actions/upload-artifact@v4
+        with:
+          name: dclive-linux-x64
+          path: build/linux/x64/release/bundle
+
+  build-android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.5'
+          channel: 'stable'
+      - run: flutter pub get
+      - run: |
+          flutter build apk --release \
+            --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }} \
+            --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }} \
+            --dart-define=MEDIAMTX_WEBRTC_URL=${{ secrets.MEDIAMTX_WEBRTC_URL }} \
+            --dart-define=MEDIAMTX_HLS_URL=${{ secrets.MEDIAMTX_HLS_URL }} \
+            --dart-define=LIVEKIT_URL=${{ secrets.LIVEKIT_URL }}
+      - name: Upload DCLive Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: dclive-android-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.5'
+          channel: 'stable'
+      - run: flutter pub get
+      - run: |
+          flutter build ios --release --no-codesign \
+            --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }} \
+            --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }} \
+            --dart-define=MEDIAMTX_WEBRTC_URL=${{ secrets.MEDIAMTX_WEBRTC_URL }} \
+            --dart-define=MEDIAMTX_HLS_URL=${{ secrets.MEDIAMTX_HLS_URL }} \
+            --dart-define=LIVEKIT_URL=${{ secrets.LIVEKIT_URL }}
+      - name: Upload DCLive iOS App
+        uses: actions/upload-artifact@v4
+        with:
+          name: dclive-ios-app
+          path: build/ios/iphoneos/Runner.app

@@ -1,0 +1,31 @@
+name: DCLive Mobile EAS Build (Android & iOS)
+
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        type: choice
+        default: all
+        options: [ all, android, ios ]
+      profile:
+        type: choice
+        default: preview
+        options: [ preview, production ]
+
+jobs:
+  eas-build:
+    runs-on: ubuntu-latest
+    environment: mobile-release-approval
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - run: npm --prefix apps/mobile ci
+      - run: |
+          cd apps/mobile
+          eas build --platform ${{ github.event.inputs.platform }} --profile ${{ github.event.inputs.profile }} --non-interactive

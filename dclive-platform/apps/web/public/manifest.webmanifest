@@ -1,0 +1,9 @@
+{
+  "name": "DCLive – Online Radio & Live Broadcasting",
+  "short_name": "DCLive",
+  "description": "We Care... We Share... & We Are on Air!",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060A18",
+  "theme_color": "#7C3AED"
+}

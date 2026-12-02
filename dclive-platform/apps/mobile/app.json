@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "DCLive",
+    "slug": "dclive",
+    "version": "1.0.0",
+    "orientation": "default",
+    "scheme": "dclive",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "backgroundColor": "#060A18",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "bundleIdentifier": "in.dclive.app",
+      "supportsTablet": true,
+      "infoPlist": {
+        "UIBackgroundModes": ["audio"],
+        "NSMicrophoneUsageDescription": "DCLive needs microphone access for live broadcasting.",
+        "NSCameraUsageDescription": "DCLive needs camera access for live video broadcasting."
+      }
+    },
+    "android": {
+      "package": "in.dclive.app",
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.CAMERA",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+        "android.permission.WAKE_LOCK"
+      ]
+    },
+    "plugins": [
+      "expo-notifications"
+    ]
+  }
+}

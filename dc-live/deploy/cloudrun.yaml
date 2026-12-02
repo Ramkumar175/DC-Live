@@ -1,0 +1,32 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: dc-live-platform
+  annotations:
+    run.googleapis.com/ingress: all
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: "1"
+        autoscaling.knative.dev/maxScale: "10"
+        run.googleapis.com/sessionAffinity: "true"
+    spec:
+      containerConcurrency: 250
+      timeoutSeconds: 3600
+      containers:
+        - image: gcr.io/YOUR_GCP_PROJECT/dc-live:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: NODE_ENV
+              value: production
+            - name: CORS_ORIGIN
+              value: https://dclive.in,https://www.dclive.in
+            - name: SUPABASE_URL
+              value: https://YOUR_PROJECT.supabase.co
+            - name: SUPABASE_SERVICE_ROLE_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: supabase-service-role-key
+                  key: latest

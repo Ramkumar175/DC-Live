@@ -1,0 +1,31 @@
+logLevel: info
+logDestinations: [stdout]
+
+# Authentication delegated to Supabase Edge Function (stream-auth/verify)
+authMethod: http
+authHTTPAddress: ${SUPABASE_AUTH_VERIFY_URL}
+
+rtmp: yes
+rtmpAddress: :1935
+
+hls: yes
+hlsAddress: :8888
+hlsVariant: lowLatency
+hlsAllowOrigin: '*'
+
+webrtc: yes
+webrtcAddress: :8889
+webrtcAllowOrigin: '*'
+webrtcLocalUDPAddress: :8189
+
+paths:
+  radio/main:
+    record: no
+    recordPath: /recordings/radio_main/%Y-%m-%d_%H-%M-%S
+  radio/secondary:
+    record: no
+  tv/main:
+    record: no
+    recordPath: /recordings/tv_main/%Y-%m-%d_%H-%M-%S
+  meeting/live:
+    record: no
